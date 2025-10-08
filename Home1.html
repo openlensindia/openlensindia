@@ -1,0 +1,636 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenLens India — Home</title>
+  <style>
+    :root{
+      --navy:#071431; /* dark navy background */
+      --accent:#00d0ff;
+      --muted:#9aa6bf;
+      --card:#0b1a2b;
+      --glass: rgba(255,255,255,0.03);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--navy);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* Top logo centered */
+    .top-logo{display:flex;justify-content:center;padding:28px 16px 6px}
+    .logo{display:flex;flex-direction:column;align-items:center;gap:6px}
+    .logo img{height:72px;width:72px;object-fit:contain;border-radius:12px}
+    .site-title{font-weight:700;letter-spacing:0.6px}
+
+    /* Menu */
+    nav.menu{display:flex;justify-content:center;padding:10px 12px;border-top:1px solid rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.02)}
+    nav.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center}
+    nav.menu a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
+    nav.menu a:hover{color:white;background:var(--glass)}
+
+    /* Ticker */
+    .ticker-wrap{overflow:hidden;border-top:1px solid rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.02);background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+    .ticker{display:inline-block;white-space:nowrap;padding:10px 6px;animation:scroll 22s linear infinite}
+    .ticker-item{display:inline-block;margin-right:48px;font-weight:700;color:var(--accent)}
+    @keyframes scroll{0%{transform:translateX(0%);}100%{transform:translateX(-50%);}}
+
+    /* Keywords */
+    .keywords{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px}
+    .kw{padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:18px;color:var(--muted);text-decoration:none;font-weight:600;font-size:13px}
+    .kw:hover{color:white}
+
+    /* Main layout: left (1) and right (3) */
+    .container{max-width:1200px;margin:20px auto;padding:0 16px}
+    .split{display:grid;grid-template-columns:1fr 3fr;gap:18px}
+
+    /* Left column - published today */
+    .left-col{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .left-col h3{margin:0 0 8px 0;color:var(--accent)}
+    .today-list{display:flex;flex-direction:column;gap:10px}
+    .today-item{display:flex;gap:10px;align-items:flex-start}
+    .today-item img{width:70px;height:50px;object-fit:cover;border-radius:8px}
+    .today-item a{color:#eaf6ff;text-decoration:none;font-weight:700}
+    .today-item p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Right column - recent articles (grid) */
+    .right-col{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .card h4{margin:10px 0 6px 0}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Instagram ticker */
+    .insta-wrap{margin-top:18px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .insta-track{display:flex;gap:12px;align-items:center;animation:instascroll 20s linear infinite}
+    .insta-post{width:140px;height:140px;flex:0 0 auto;border-radius:8px;overflow:hidden}
+    .insta-post img{width:100%;height:100%;object-fit:cover}
+    @keyframes instascroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* Contact */
+    footer.contact{margin-top:22px;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    footer .contact-grid{display:flex;gap:18px;flex-wrap:wrap}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:#eaf6ff;width:100%}
+    button{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+
+    /* small screens */
+    @media (max-width:900px){
+      .split{grid-template-columns:1fr}
+      .right-col{grid-template-columns:1fr}
+      .ticker{animation-duration:28s}
+      .insta-track{animation-duration:30s}
+    } 
+  </style>
+</head>
+<body>
+  <!-- very above logo centered -->
+  <div class="top-logo">
+    <div class="logo">
+      <!-- Replace with your logo image -->
+      <img src="oli.jpg" alt="OpenLens India">
+      <div class="site-title">OpenLens India</div>
+    </div>
+  </div>
+
+  <!-- menu bar -->
+  <nav class="menu" aria-label="Main navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="Politics.html">Politics</a></li>
+      <li><a href="science.html">Science</a></li>
+      <li><a href="tech.html">Tech</a></li>
+      <li><a href="geopolitics.html">Geopolitics</a></li>
+      <li><a href="editorial.html">Editorial</a></li>
+      <li><a href="sports.html">Sports</a></li>
+      <li><a href="business.html">Business</a></li>
+      <li><a href="MeWs.html">MeWs</a></li>
+      <li><a href="archieve.html">Archive</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="headlineTicker">
+      <!-- duplicate content so animation looks continuous -->
+      <span class="ticker-item">Narendra Modi to address the nation at5pm.</span>
+      <span class="ticker-item">H1-B visa set outrage in NRI's.</span>
+      <span class="ticker-item">Solar eclipse coming today at 10:59IST.</span>
+      <span class="ticker-item">Japan Discover a new Gel Bandage technology to cure wounds which faster than any treatment.</span>
+      <span class="ticker-item">India pakistan super4 match to be held today despite public rage over Pahalgam attack.</span>
+
+      <span class="ticker-item">Breaking: Market rallies as tech stocks surge.</span>
+      <span class="ticker-item">Exclusive: New climate report reveals accelerated warming.</span>
+      <span class="ticker-item">Elections: Polls tighten in key districts.</span>
+      <span class="ticker-item">Science: New discovery in quantum materials.</span>
+      <span class="ticker-item">Sports: Local team wins continental cup.</span>
+    </div>
+  </div>
+
+  <!-- keywords in line -->
+  <div class="keywords" id="keywordsRow">
+    <!-- Example keywords — each links to an article anchor below -->
+    <a class="kw" href="#article1">Climate</a>
+    <a class="kw" href="#article2">Elections</a>
+    <a class="kw" href="#article3">Startups</a>
+    <a class="kw" href="#article4">AI</a>
+    <a class="kw" href="#article5">Defense</a>
+    <a class="kw" href="#article6">Economy</a>
+  </div>
+
+  <!-- main body: split into left (1) and right (3) -->
+  <div class="container">
+    <div class="split">
+      <!-- left column — published today -->
+      <aside class="left-col" aria-label="Published Today">
+        <h3>Published Today</h3>
+        <div class="today-list" id="todayList">
+          <div class="today-item">
+            <img src="trump.jpg" alt="thumb">
+            <div>
+              <a href="#article1">H1-B Visa: A real Trump card</a>
+              <p>9:12 AM • 3 comments</p>
+            </div>
+          </div>
+          <div class="today-item">
+            <img src="asia.jpg" alt="thumb">
+            <div>
+              <a href="#article2">Ind vs Pak Asia Cup match today</a>
+              <p>8:30 AM • 6 comments</p>
+            </div>
+          </div>
+          <div class="today-item">
+            <img src="modi.jpg" alt="thumb">
+            <div>
+              <a href="#article3">PM Modi to address nation soon</a>
+              <p>7:45 AM • 2 comments</p>
+            </div>
+          </div>
+ <div class="today-item">
+            <img src="bihar.jpg" alt="thumb">
+            <div>
+              <a href="#article4">Bihar election 2025 to be held in November</a>
+              <p>10:45 AM • 2 comments</p>
+            </div>
+          </div>
+ <div class="today-item">
+            <img src="durga.jpg" alt="thumb">
+            <div>
+              <a href="#article5">Durga puja to start from tomorrow Subho Puja</a>
+              <p>12:45 AM • 5 comments</p>
+            </div>
+          </div>
+ <div class="today-item">
+            <img src="gst.jpg" alt="thumb">
+            <div>
+              <a href="#article6">What is sin tax?</a>
+              <p>7:00 AM • 100 comments</p>
+            </div>
+          </div>
+ <div class="today-item">
+            <img src="nepal.jpg" alt="thumb">
+            <div>
+              <a href="#article7">Ex Chief Justice of Nepal to lead the PMO in Nepal now!!</a>
+              <p>4:50 AM • 12 comments</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- right column — recent articles -->
+      <main class="right-col" aria-label="Recent Articles">
+        <!-- card 1 -->
+        <article class="card" id="article2">
+          <img src="gst.jpg" alt="elections">
+          <h4>Relief in GST important move or political stunt?</h4>
+          <p>Which product became cheap high became expensive? What is sin tax?</p>
+        </article>
+
+        <!-- card 2 -->
+        <article class="card" id="article2">
+          <img src="nepal.jpg" alt="elections">
+          <h4>Sushila Karki led interm government!</h4>
+          <p>How the Wife of ex hijacker became the prime minister of Nepal? Get the report..</p>
+        </article>
+
+        <!-- card 3 -->
+        <article class="card" id="article3">
+          <img src="bihar.jpg" alt="startups">
+          <h4>Bihar Election: Who will sit on the throne?</h4>
+          <p>When all party just run for vote what is the ground reality? lets get to know...</p>
+        </article>
+
+        <!-- card 4 -->
+        <article class="card" id="article4">
+          <img src="durga.jpg" alt="ai">
+          <h4>Mahalaya today durga puja starts tomorrow Happy Navratri</h4>
+          <p>Mahalaya today durga puja starts tomorrow Happy Navratri.</p>
+        </article>
+
+      </main>
+    </div>
+
+<!-- Today Articles ticker (above Instagram) -->
+<section class="today-articles-wrap" aria-label="All Today Articles">
+  <h3 style="margin:0 0 10px 0;color:var(--accent)">All Today's Articles</h3>
+  <div style="overflow:hidden">
+    <div class="today-articles-track" id="todayArticlesTrack">
+      <!-- JS will auto-fill with Published Today articles -->
+    </div>
+  </div>
+</section>
+
+<style>
+  .today-articles-wrap {
+    margin-top:18px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.02);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  }
+  .today-articles-track {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    animation:todayScroll 30s linear infinite;
+  }
+  .today-article-card {
+    flex:0 0 auto;
+    width:160px;
+    text-decoration:none;
+    color:#eaf6ff;
+    background:rgba(255,255,255,0.02);
+    border-radius:8px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform 0.3s ease;
+  }
+  .today-article-card:hover { transform:scale(1.05); }
+  .today-article-card img {
+    width:100%;
+    height:100px;
+    object-fit:cover;
+  }
+  .today-article-card span {
+    padding:6px;
+    font-size:13px;
+    font-weight:600;
+    text-align:center;
+    color:var(--muted);
+  }
+  @keyframes todayScroll {
+    0%   { transform:translateX(0); }
+    100% { transform:translateX(-50%); }
+  }
+</style>
+
+<!-- Biography Articles (between All Today’s Articles and Instagram) -->
+<section class="bio-wrap" aria-label="Biography Articles">
+  <h3 style="margin:0 0 10px 0;color:var(--accent)">Biography Articles</h3>
+  <div class="bio-grid">
+    <!-- Biography card 1 -->
+    <a href="#bio1" class="bio-card">
+      <img src="abdul.jpg" alt="A. P. J. Abdul Kalam">
+      <h4>Life of A. P. J. Abdul Kalam</h4>
+      <p>A journey from Rameswaram to the Presidency, inspiring generations with vision and humility.</p>
+    </a>
+
+    <!-- Biography card 2 -->
+    <a href="#bio2" class="bio-card">
+      <img src="kalpana.jpg" alt="Kalpana Chawla">
+      <h4>Story of Kalpana Chawla</h4>
+      <p>India’s first woman in space, whose courage continues to inspire dreamers worldwide.</p>
+    </a>
+
+    <!-- Biography card 3 -->
+    <a href="#bio3" class="bio-card">
+      <img src="gandhi.jpg" alt="Mahatma Gandhi">
+      <h4>Legacy of Mahatma Gandhi</h4>
+      <p>How non-violence became the most powerful weapon in India’s independence movement.</p>
+    </a>
+
+    <!-- Biography card 4 -->
+    <a href="#bio4" class="bio-card">
+      <img src="mother1.jpg" alt="Mother Teresa">
+      <h4>Mother Teresa’s Mission</h4>
+      <p>Her selfless service to the poor in Kolkata made her a symbol of compassion worldwide.</p>
+    </a>
+  </div>
+</section>
+
+<style>
+  .bio-wrap {
+    margin-top:18px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.02);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  }
+  .bio-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:14px;
+  }
+  .bio-card {
+    display:flex;
+    flex-direction:column;
+    text-decoration:none;
+    background:rgba(255,255,255,0.02);
+    border-radius:12px;
+    padding:10px;
+    transition:transform 0.3s ease, background 0.3s ease;
+    color:#eaf6ff;
+  }
+  .bio-card:hover {
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.05);
+  }
+  .bio-card img {
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-bottom:8px;
+  }
+  .bio-card h4 {
+    margin:0;
+    font-size:16px;
+    font-weight:700;
+  }
+  .bio-card p {
+    margin:4px 0 0;
+    font-size:13px;
+    color:var(--muted);
+  }
+</style>
+
+
+
+  <!-- Instagram ticker (below body) -->
+<section class="insta-wrap" aria-label="Instagram feed">
+  <h3 style="margin:0 0 10px 0;color:var(--accent)">Instagram</h3>
+  <div style="overflow:hidden">
+    <div class="insta-track" id="instaTrack">
+      <!-- Example posts -->
+      <div class="insta-post"><img src="ig1.jpg" alt="ig1"></div>
+      <div class="insta-post"><img src="ig2.jpg" alt="ig2"></div>
+      <div class="insta-post"><img src="ig3.jpg" alt="ig3"></div>
+      <div class="insta-post"><img src="ig4.jpg" alt="ig4"></div>
+
+      <!-- duplicate for seamless loop -->
+      <div class="insta-post"><img src="ig1.jpg" alt="ig1"></div>
+      <div class="insta-post"><img src="ig2.jpg" alt="ig2"></div>
+      <div class="insta-post"><img src="ig3.jpg" alt="ig3"></div>
+      <div class="insta-post"><img src="ig4.jpg" alt="ig4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Team (between Instagram and X) -->
+<section class="team-wrap" aria-label="Our Team">
+  <h3 style="margin:0 0 14px 0;color:var(--accent)">Our Team</h3>
+  <div class="team-grid">
+    <div class="team-member">
+      <img src="ceo.jpg" alt="Team Member 1">
+      <h4>Himanshu Jha</h4>
+      <p>Editor-in-Chief/CEO</p>
+    </div>
+    <div class="team-member">
+      <img src="sham.jpg" alt="Team Member 2">
+      <h4>Shambhavi Mathur</h4>
+      <p>Senior Journalist</p>
+    </div>
+    <div class="team-member">
+      <img src="tudu.jpg" alt="Team Member 3">
+      <h4>Ankit Tudu</h4>
+      <p>Political Analyst</p>
+    </div>
+    <div class="team-member">
+      <img src="mandal.jpg" alt="Team Member 4">
+      <h4>Archita Mandal</h4>
+      <p>Technology Reporter</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team-wrap {
+    margin-top:18px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.02);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    text-align:center;
+  }
+  .team-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(160px,1fr));
+    gap:18px;
+  }
+  .team-member {
+    background:rgba(255,255,255,0.02);
+    border-radius:12px;
+    padding:12px;
+    transition:transform 0.3s ease;
+  }
+  .team-member:hover { transform:translateY(-6px); }
+  .team-member img {
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:8px;
+  }
+  .team-member h4 {
+    margin:6px 0 4px;
+    font-size:15px;
+    color:#eaf6ff;
+  }
+  .team-member p {
+    margin:0;
+    font-size:13px;
+    color:var(--muted);
+  }
+</style>
+
+
+<!-- X (Twitter) ticker below Instagram -->
+<section class="x-wrap" aria-label="X feed">
+  <h3 style="margin:16px 0 10px 0;color:var(--accent)">X</h3>
+  <div style="overflow:hidden">
+    <div class="x-track" id="xTrack">
+      <!-- Example X posts -->
+      <div class="x-post"><img src="x1.jpg"></div>
+      <div class="x-post"><img src="x2.jpg"></div>
+      <div class="x-post"><img src="x3.jpg"></div>
+      <div class="x-post"><img src="x4.jpg"></div>
+
+      <!-- duplicate for seamless loop -->
+      <div class="x-post"><img src="x1.jpg"></div>
+      <div class="x-post"><img src="x2.jpg"></div>
+      <div class="x-post"><img src="x3.jpg"></div>
+      <div class="x-post"><img src="x4.jpg"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Bigger Instagram posts */
+  .insta-wrap {
+    margin-top:18px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.02);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  }
+  .insta-track {
+    display:flex;
+    gap:14px;
+    align-items:center;
+    animation:instascroll 25s linear infinite;
+  }
+  .insta-post {
+    width:200px;
+    height:200px;
+    flex:0 0 auto;
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .insta-post img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* X section */
+  .x-wrap {
+    margin-top:18px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.02);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  }
+  .x-track {
+    display:flex;
+    gap:14px;
+    align-items:center;
+    animation:xscroll 28s linear infinite;
+  }
+  .x-post {
+    width:300px;
+    height:160px;
+    flex:0 0 auto;
+    border-radius:12px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.03);
+  }
+  .x-post img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* Animations */
+  @keyframes instascroll {
+    0% { transform:translateX(0); }
+    100% { transform:translateX(-50%); }
+  }
+  @keyframes xscroll {
+    0% { transform:translateX(0); }
+    100% { transform:translateX(-50%); }
+  }
+</style>
+
+    <!-- contact section -->
+    <footer class="contact" id="contact">
+      <h3 style="margin-top:0;color:var(--accent)">Contact Us</h3>
+      <div class="contact-grid">
+        <form id="contactForm" style="flex:1;min-width:260px;max-width:680px">
+          <label style="display:block;margin-bottom:8px;font-weight:700">Name</label>
+          <input type="text" name="name" placeholder="Your name" required>
+          <label style="display:block;margin:12px 0 8px 0;font-weight:700">Email</label>
+          <input type="email" name="email" placeholder="name@example.com" required>
+          <label style="display:block;margin:12px 0 8px 0;font-weight:700">Message</label>
+          <textarea name="message" rows="5" placeholder="How can we help?" required></textarea>
+          <div style="margin-top:10px"><button type="submit">Send Message</button></div>
+        </form>
+
+        <div style="flex:0.6;min-width:220px;align-self:center">
+          <p style="margin:0 0 8px 0;color:var(--muted)">Office</p>
+          <p style="margin:0">Jaipur<br>Rajasthan, India</p>
+          <p style="margin-top:12px;color:var(--muted)">Email</p>
+          <p style="margin:0">openlensindia@gmail.com</p>
+        </div>
+      </div>
+    </footer>
+<p style="text-align:center;color:var(--muted);margin:18px 0 40px 0"> PROUDLY MADE IN INDIA</p>
+    <p style="text-align:center;color:var(--muted);margin:18px 0 40px 0">© OpenLens India — All rights reserved</p>
+  </div>
+
+  <script>
+    // make ticker pause on hover
+    const ticker = document.getElementById('headlineTicker');
+    ticker.addEventListener('mouseenter',()=>ticker.style.animationPlayState='paused');
+    ticker.addEventListener('mouseleave',()=>ticker.style.animationPlayState='running');
+
+    // simple smooth scroll for keyword clicks
+    document.querySelectorAll('.kw').forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const target = document.querySelector(el.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // contact form demo (no backend) — replace with your API endpoint
+    document.getElementById('contactForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      alert('Thank you! This demo form does not send messages. Replace with your backend POST endpoint.');
+      e.target.reset();
+    });
+
+    // optional: replace placeholder Instagram images with your feed via JS if you provide an endpoint
+    // Example hook: fetch('/api/instagram').then(r=>r.json()).then(data=>{ populate instaTrack });
+
+  </script>
+<script>
+  function syncTodayArticles() {
+    const published = document.querySelectorAll("#todayList .today-item");
+    const track = document.getElementById("todayArticlesTrack");
+    track.innerHTML = ""; // clear old content
+
+    published.forEach(item => {
+      const link = item.querySelector("a");
+      const img = item.querySelector("img");
+
+      // Create a card for ticker
+      const card = document.createElement("a");
+      card.href = link.getAttribute("href");
+      card.className = "today-article-card";
+      card.innerHTML = `
+        <img src="${img.getAttribute("src")}" alt="${img.getAttribute("alt")}">
+        <span>${link.textContent}</span>
+      `;
+
+      track.appendChild(card);
+    });
+
+    // Duplicate once for seamless loop
+    track.innerHTML += track.innerHTML;
+  }
+
+  // Run on page load
+  syncTodayArticles();
+</script>
+
+</body>
+</html>
